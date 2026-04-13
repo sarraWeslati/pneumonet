@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Next.js
+frontend/Next.js/node_modules/
+frontend/Next.js/.next/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
