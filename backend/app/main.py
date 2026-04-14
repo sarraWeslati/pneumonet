@@ -1,4 +1,5 @@
 import io, base64, numpy as np
+import os
 import torch, torch.nn as nn, torch.nn.functional as F
 import torchvision.models as models, torchvision.transforms as transforms
 import cv2
@@ -8,9 +9,10 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
  
 app = FastAPI(title="PneumoNet API")
+cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

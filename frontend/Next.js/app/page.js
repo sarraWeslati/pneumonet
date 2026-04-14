@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
  
-const API = 'http://localhost:8000'
+const API = process.env.NEXT_PUBLIC_API_URL || 'https://pneumonet-backend-239012044921.europe-west1.run.app'
 const USERS_KEY = 'pneumonet_users'
 const SESSION_KEY = 'pneumonet_session'
  
@@ -500,12 +500,12 @@ export default function Home() {
             borderRadius: 12, padding: '14px 20px',
             fontSize: 13, color: 'var(--orange)',
           }}>
-            ⚠️ <strong>Backend non détecté.</strong> Lance le serveur FastAPI :{' '}
+            ⚠️ <strong>Backend non détecté.</strong> Vérifie l'URL API et le CORS côté backend :{' '}
             <code style={{
               background: 'var(--code-bg)',
               padding: '2px 8px', borderRadius: 4,
             }} className="mono">
-              cd backend && uvicorn main:app --reload --port 8000
+              API Cloud Run indisponible ou CORS non autorisé
             </code>
           </div>
         </div>

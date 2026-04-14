@@ -1,0 +1,13 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - frontend/Next.js/Dockerfile
+      - -t
+      - ${_FRONT_IMAGE}
+      - --build-arg
+      - NEXT_PUBLIC_API_URL=${_API_URL}
+      - .
+images:
+  - ${_FRONT_IMAGE}
